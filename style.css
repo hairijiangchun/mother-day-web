@@ -1,0 +1,337 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: #08060a;
+  overflow-x: hidden;
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: white;
+}
+
+#particleCanvas {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.scene {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transform: scale(1.04);
+}
+
+.hero-bg { background-image: url("images/hero.jpg"); }
+.childhood-bg { background-image: url("images/childhood.jpg"); }
+.teenage-bg { background-image: url("images/teenage.jpg"); }
+.now-bg { background-image: url("images/now.jpg"); }
+
+.scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, transparent 56%, rgba(0,0,0,0.28));
+  pointer-events: none;
+  z-index: 2;
+}
+
+.film-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background:
+    linear-gradient(rgba(255,255,255,0.03) 50%, rgba(0,0,0,0.03) 50%),
+    radial-gradient(circle at center, transparent 45%, rgba(0,0,0,0.18));
+  background-size: 100% 4px, 100% 100%;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.warm-particle-ring {
+  position: absolute;
+  right: 6vw;
+  top: 14vh;
+  width: 38vw;
+  height: 38vw;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,218,148,0.24), transparent 58%);
+  filter: blur(12px);
+  animation: breathe 5s ease-in-out infinite;
+}
+
+.hero-text {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+}
+
+.hero-text p {
+
+  font-size: clamp(15px, 1.6vw, 24px);
+
+  letter-spacing: 4px;
+
+  margin-bottom: 28px;
+
+  opacity: 0.82;
+
+  color: #f4dfbf;
+
+  font-family:
+    "STKaiti",
+    "KaiTi",
+    serif;
+
+  text-shadow:
+    0 0 8px rgba(255,220,180,0.18);
+}
+
+.hero-text h1 {
+
+  font-size: clamp(72px, 11vw, 165px);
+
+  letter-spacing: 8px;
+
+  font-weight: 500;
+
+  color: #f6d7a3;
+
+  font-family:
+    "STKaiti",
+    "KaiTi",
+    "楷体",
+    serif;
+
+  text-shadow:
+    0 0 8px rgba(255,220,160,0.35),
+    0 0 22px rgba(255,190,120,0.18);
+
+  animation:
+    pulse 6s ease-in-out infinite;
+}
+
+.scroll-tip {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  z-index: 10;
+  transform: translateX(-50%);
+  font-size: 12px;
+  letter-spacing: 4px;
+  opacity: 0.55;
+}
+
+.caption {
+  position: absolute;
+  bottom: 12vh;
+  z-index: 12;
+  max-width: 68vw;
+  font-size: clamp(28px, 3vw, 48px);
+  line-height: 1.9;
+  text-shadow:
+    0 0 15px rgba(0,0,0,0.9),
+    0 0 30px rgba(0,0,0,0.8);
+  opacity: 0;
+  transform: translateY(38px);
+  transition: 1.5s ease;
+}
+
+.caption.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.caption.left { left: 8vw; }
+
+.caption.right {
+  right: 8vw;
+  text-align: right;
+}
+
+.rain-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background-image:
+    linear-gradient(120deg, transparent 70%, rgba(255,255,255,0.22) 72%, transparent 74%);
+  background-size: 90px 140px;
+  opacity: 0.14;
+  animation: rainMove 0.8s linear infinite;
+}
+
+.gallery {
+  min-height: 135vh;
+}
+
+.gallery-warm-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(255,215,150,0.42), transparent 42%),
+    radial-gradient(circle at 20% 20%, rgba(255,170,130,0.22), transparent 35%),
+    linear-gradient(180deg, #1b120c, #5b341d 48%, #2b160e);
+}
+
+.gallery::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background:
+    radial-gradient(circle at 18% 30%, rgba(255,255,255,0.28), transparent 10%),
+    radial-gradient(circle at 82% 68%, rgba(255,210,150,0.22), transparent 14%);
+  filter: blur(20px);
+}
+
+.photo-cloud {
+  position: relative;
+  width: 100%;
+  height: 135vh;
+  z-index: 10;
+}
+
+.memory-photo {
+  position: absolute;
+  object-fit: contain;
+  background: #f8f0df;
+  padding: 8px 8px 26px;
+  border-radius: 6px;
+  box-shadow:
+    0 16px 45px rgba(0,0,0,0.38),
+    0 0 35px rgba(255,220,160,0.25);
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(60px) rotate(var(--rotate));
+  transition: 0.55s ease;
+}
+
+.memory-photo.show {
+  opacity: 1;
+  transform: translateY(0) rotate(var(--rotate));
+}
+
+.memory-photo:hover {
+  transform: scale(1.08) rotate(var(--rotate));
+  z-index: 20;
+  box-shadow:
+    0 22px 70px rgba(0,0,0,0.48),
+    0 0 55px rgba(255,230,170,0.55);
+}
+
+.final-warm-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 38%, rgba(255,216,156,0.34), transparent 36%),
+    radial-gradient(circle at 20% 80%, rgba(255,160,120,0.18), transparent 30%),
+    linear-gradient(180deg, #1a0f0a, #5a321d 48%, #120906);
+}
+
+.finale {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.final-photo {
+  position: relative;
+  z-index: 10;
+  width: min(76vw, 520px);
+  max-height: 58vh;
+  object-fit: cover;
+  border-radius: 24px;
+  box-shadow:
+    0 0 50px rgba(255,220,170,0.38),
+    0 0 120px rgba(255,175,100,0.24);
+  opacity: 0;
+  transform: translateY(40px);
+  transition: 1.7s ease;
+}
+
+.final-photo.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.final-text {
+  position: relative;
+  z-index: 12;
+  margin-top: 38px;
+  text-align: center;
+  font-size: clamp(24px, 3vw, 38px);
+  line-height: 2;
+  text-shadow: 0 0 16px rgba(255,230,190,0.5);
+  opacity: 0;
+  transform: translateY(30px);
+  transition: 2s ease;
+}
+
+.final-text.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.space { margin-top: 10px; }
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0.88);
+  backdrop-filter: blur(12px);
+}
+
+.lightbox img {
+  max-width: 90vw;
+  max-height: 90vh;
+  border-radius: 14px;
+}
+
+@keyframes pulse {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.035); }
+}
+
+@keyframes breathe {
+  0%,100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.08); }
+}
+
+@keyframes rainMove {
+  from { background-position-y: 0; }
+  to { background-position-y: 140px; }
+}
+
+@media (max-width: 768px) {
+  .caption {
+    max-width: 82vw;
+    bottom: 8vh;
+  }
+
+  .memory-photo {
+    padding: 5px 5px 18px;
+  }
+}

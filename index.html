@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>母亲节快乐</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <canvas id="particleCanvas"></canvas>
+
+  <main>
+    <section class="scene hero">
+      <div class="bg hero-bg"></div>
+      <div class="warm-particle-ring"></div>
+      <div class="film-layer"></div>
+
+      <div class="hero-text">
+        <p>正在读取：关于“妈妈”的记忆</p>
+        <h1>母亲节快乐</h1>
+      </div>
+
+      <div class="scroll-tip">向下滚动，进入记忆</div>
+    </section>
+
+    <section class="scene story">
+      <div class="bg childhood-bg"></div>
+      <div class="film-layer"></div>
+      <div class="caption left">
+        <p>小时候，</p>
+        <p>我总觉得您无所不能。</p>
+      </div>
+    </section>
+
+    <section class="scene story">
+      <div class="bg teenage-bg"></div>
+      <div class="rain-layer"></div>
+      <div class="film-layer"></div>
+      <div class="caption right">
+        <p>后来我开始长大。</p>
+        <p>开始顶嘴。</p>
+        <p>开始觉得您太强势。</p>
+      </div>
+    </section>
+
+    <section class="scene story">
+      <div class="bg now-bg"></div>
+      <div class="film-layer"></div>
+      <div class="caption left">
+        <p>再后来，</p>
+        <p>我又成熟一些。</p>
+        <p>开始能和您聊很多事情。</p>
+        <p>也开始真正明白，<br>为什么我会那么喜欢您。</p>
+      </div>
+    </section>
+
+    <section class="scene gallery">
+      <div class="gallery-warm-bg"></div>
+      <div class="film-layer"></div>
+      <div class="photo-cloud" id="photoCloud"></div>
+    </section>
+
+    <section class="scene finale">
+      <div class="final-warm-bg"></div>
+      <div class="film-layer"></div>
+
+      <img class="final-photo" src="images/mother-final.jpg" alt="妈妈的照片" />
+
+      <div class="final-text">
+        <p>即使抛开母亲这个身份，</p>
+        <p>您本身就是一个极其富有人格魅力的人。</p>
+        <p class="space">只是刚好，</p>
+        <p>您成为了我的妈妈。</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="lightbox" id="lightbox">
+    <img id="lightboxImg" src="" alt="照片预览" />
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
